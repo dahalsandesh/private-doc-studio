@@ -13,10 +13,10 @@ export default function Layout({ children }) {
             </span>
             <span className="text-base">PrivateDoc</span>
           </Link>
-          <nav className="flex items-center gap-5 text-sm font-medium text-slate-600">
-            <Link to="/merge-pdf" className="hover:text-slate-900">PDF Tools</Link>
-            <Link to="/compress-image" className="hover:text-slate-900">Shrink Photo</Link>
-            <Link to="/passport-photo" className="rounded-xl bg-slate-900 px-3.5 py-2 text-xs font-semibold text-white hover:bg-slate-800">Passport Photo</Link>
+          <nav className="flex shrink-0 items-center gap-3 text-xs font-medium text-slate-600 sm:gap-5 sm:text-sm">
+            <Link to="/merge-pdf" className="whitespace-nowrap hover:text-slate-900">PDF Tools</Link>
+            <Link to="/compress-image" className="hidden whitespace-nowrap hover:text-slate-900 sm:inline">Shrink Photo</Link>
+            <Link to="/passport-photo" className="whitespace-nowrap rounded-xl bg-slate-900 px-3 py-2 text-xs font-semibold text-white hover:bg-slate-800 sm:px-3.5">Passport</Link>
           </nav>
         </div>
       </header>
