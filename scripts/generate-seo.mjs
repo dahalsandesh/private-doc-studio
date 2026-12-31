@@ -2,7 +2,7 @@ import fs from 'fs';
 import path from 'path';
 import { PASSPORT_SPECS, COMPRESS_TARGETS } from '../src/data/specs.js';
 
-const SITE_URL = (process.env.SITE_URL || 'https://privatedocstudio.com').replace(/\/+$/, '');
+const SITE_URL = (process.env.SITE_URL || 'https://pdf.dahalsandesh.com.np').replace(/\/+$/, '');
 const today = new Date().toISOString().slice(0, 10);
 
 const urls = [

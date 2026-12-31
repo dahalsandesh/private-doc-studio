@@ -1,3 +1,3 @@
 User-agent: *
 Allow: /
-Sitemap: https://privatedocstudio.com/sitemap.xml
+Sitemap: https://pdf.dahalsandesh.com.np/sitemap.xml
