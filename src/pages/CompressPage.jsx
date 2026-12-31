@@ -4,8 +4,20 @@ import { compressImageToKb } from '../utils/docEngine.js';
 
 export default function CompressPage({ initialKb = 200, heading = 'Compress Image to Exact KB Limit', desc = 'Shrink any JPG, PNG, or WebP photo strictly under your required portal file size — 100% locally.' }) {
   const [targetKb, setTargetKb] = useState(initialKb);
+  const [sourceFile, setSourceFile] = useState(null);
   const [result, setResult] = useState(null);
   const [busy, setBusy] = useState(false);
+
+  const runCompress = async (file, kb) => {
+    if (!file) return;
+    try {
+      setBusy(true);
+      const out = await compressImageToKb(file, kb);
+      setResult(out);
+    } finally {
+      setBusy(false);
+    }
+  };
 
   useEffect(() => {
     setTargetKb(initialKb);
@@ -15,13 +27,13 @@ export default function CompressPage({ initialKb = 200, heading = 'Compress Imag
   const handleFile = async (e) => {
     const file = e.target.files?.[0];
     if (!file) return;
-    try {
-      setBusy(true);
-      const out = await compressImageToKb(file, targetKb);
-      setResult(out);
-    } finally {
-      setBusy(false);
-    }
+    setSourceFile(file);
+    await runCompress(file, targetKb);
+  };
+
+  const selectPreset = async (kb) => {
+    setTargetKb(kb);
+    if (sourceFile) await runCompress(sourceFile, kb);
   };
 
   return (
@@ -36,7 +48,7 @@ export default function CompressPage({ initialKb = 200, heading = 'Compress Imag
           <button
             key={kb}
             type="button"
-            onClick={() => setTargetKb(kb)}
+            onClick={() => selectPreset(kb)}
             className={`rounded-full px-3 py-1 text-xs font-semibold ${
               targetKb === kb ? 'bg-indigo-700 text-white' : 'border border-slate-200 bg-slate-50 text-slate-700'
             }`}
@@ -46,10 +58,22 @@ export default function CompressPage({ initialKb = 200, heading = 'Compress Imag
         ))}
       </div>
 
-      <label className="block text-xs font-semibold text-slate-700">
-        Custom max size (KB)
-        <input type="number" min={15} max={5000} value={targetKb} onChange={(e) => setTargetKb(Number(e.target.value) || 200)} className="mt-1 h-10 w-full rounded-lg border border-slate-300 px-3 text-sm" />
-      </label>
+      <div className="flex flex-wrap items-end gap-2">
+        <label className="min-w-0 flex-1 text-xs font-semibold text-slate-700">
+          Custom max size (KB)
+          <input type="number" min={15} max={5000} value={targetKb} onChange={(e) => setTargetKb(Number(e.target.value) || 200)} className="mt-1 h-10 w-full rounded-lg border border-slate-300 px-3 text-base sm:text-sm" />
+        </label>
+        {sourceFile && (
+          <button
+            type="button"
+            disabled={busy}
+            onClick={() => runCompress(sourceFile, targetKb)}
+            className="h-10 rounded-lg bg-slate-900 px-4 text-xs font-bold text-white hover:bg-slate-800 disabled:opacity-60"
+          >
+            {busy ? 'Compressing…' : `Re-compress ≤ ${targetKb} KB`}
+          </button>
+        )}
+      </div>
 
       <label className="flex cursor-pointer flex-col items-center justify-center rounded-2xl border-2 border-dashed border-slate-300 bg-slate-50 p-8 text-center hover:border-indigo-500">
         <Upload className="text-indigo-700" size={28} />
